@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 kwebby
+Copyright (c) 2025 Ramanpal Singh - PromptsLove
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+THIRD-PARTY LICENSES AND NOTICES
+
+This software uses Qwen3-TTS models which are subject to their respective
+licenses and usage terms. Please review the following before commercial use:
+
+- Qwen3-TTS Models: https://huggingface.co/Qwen
+- Model License Information: Available at Hugging Face model pages
+
+Users are responsible for ensuring compliance with all applicable licenses
+when using this software and its dependencies.
