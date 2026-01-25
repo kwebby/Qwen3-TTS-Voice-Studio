@@ -1,4 +1,4 @@
-# 🎙️ Voice Studio - AI Text-to-Speech
+# 🎙️ Qwen3-TTS Voice Studio - AI Text-to-Speech
 
 Transform your text into natural-sounding speech with AI-powered voice generation. Create custom voices, clone voices from audio samples, and generate professional audio in seconds.
 
