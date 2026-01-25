@@ -673,3 +673,19 @@ if DIST_DIR.exists():
         if candidate.exists() and candidate.is_file():
             return FileResponse(candidate)
         return FileResponse(index)
+
+
+if __name__ == "__main__":
+    import uvicorn
+    
+    logger.info("Starting Voice Studio Backend Server...")
+    logger.info(f"Project root: {PROJECT_ROOT}")
+    logger.info(f"Output directory: {OUTPUTS_DIR}")
+    logger.info("Server will run on http://0.0.0.0:8000")
+    
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=8000,
+        log_level="info",
+    )
