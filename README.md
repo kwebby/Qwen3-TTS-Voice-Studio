@@ -1,4 +1,4 @@
-# 🎙️ Qwen3-TTS Voice Studio - AI Text-to-Speech
+# 🎙️ Voice Studio - Local AI Text-to-Speech QWEN3
 
 Transform your text into natural-sounding speech with AI-powered voice generation. Create custom voices, clone voices from audio samples, and generate professional audio in seconds.
 
@@ -11,15 +11,27 @@ Transform your text into natural-sounding speech with AI-powered voice generatio
 
 ## ✨ Features
 
+### Voice Generation
 - 🎨 **Voice Design**: Describe any voice you can imagine with natural language
-- 👤 **Custom Voice**: Choose from 9 pre-designed professional speakers
-- 🎙️ **Voice Cloning**: Upload audio samples to replicate any voice
+- 👤 **Unified Voice Selector**: Choose from preset speakers AND saved voices in one dropdown
+- 🎙️ **Voice Cloning**: Upload or record audio samples to replicate any voice
+- 🌍 **10 Language Support**: Auto, Chinese (zh), English (en), Japanese (ja), Korean (ko), German (de), French (fr), Russian (ru), Portuguese (pt), Spanish (es), Italian (it)
+
+### Voice Library
 - 💾 **Auto-Save**: Automatically save your created voices for reuse
-- 📚 **Prompt Library**: 100+ pre-written voice descriptions for inspiration
-- 📜 **History Tracking**: Review and download all your past generations
-- 🌓 **Dark/Light Mode**: Beautiful UI with green/blue gradient theme
+- ✏️ **Rename & Organize**: Edit voice names and filter by language
+- 🏷️ **Language Tags**: Each saved voice shows language code badges
+- � **Language Filter**: Filter library by specific language
+- 🗑️ **Bulk Delete**: Select multiple voices/generations to delete at once
+
+### User Experience
+- � **Prompt Library**: 100+ pre-written voice descriptions for inspiration
+- 📜 **History Tracking**: Review and download all past generations with metadata
+- 🔄 **Redo Button**: Regenerate any previous voice with one click
+- 🌓 **Dark/Light Mode**: Beautiful UI with emerald/sky gradient theme
 - ⚡ **Real-time Generation**: Fast AI-powered voice synthesis
-- 🎵 **Modern Audio Player**: Custom-designed player with visual controls
+- 🎵 **Waveform Player**: Custom-designed player with visual feedback
+- 📱 **Responsive Design**: Works on desktop and tablet screens
 
 ---
 
@@ -30,7 +42,7 @@ Transform your text into natural-sounding speech with AI-powered voice generatio
 - **RAM**: 8 GB (16 GB recommended)
 - **Storage**: 10 GB free space (for models and dependencies)
 - **Python**: 3.10, 3.11, or 3.12
-- **Node.js**: 18.x or 20.x LTS
+- **Node.js**: 18.x or 20.x LTS (for Next.js frontend)
 
 ### GPU Support (Optional but Recommended)
 - **Windows**: NVIDIA GPU with CUDA 11.8+ (for faster generation)
@@ -145,30 +157,35 @@ The application requires three Qwen3-TTS models. Create a `models` folder and do
 pip install huggingface_hub[cli]
 
 # Download all models
+huggingface-cli download Qwen/Qwen3-TTS-Tokenizer-12Hz --local-dir models/Qwen3-TTS-Tokenizer-12Hz
 huggingface-cli download Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign --local-dir models/Qwen3-TTS-12Hz-1.7B-VoiceDesign
 huggingface-cli download Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice --local-dir models/Qwen3-TTS-12Hz-1.7B-CustomVoice
-huggingface-cli download Qwen/Qwen3-TTS-12Hz-1.7B-Base --local-dir models/Qwen3-TTS-12Hz-1.7B-Base
+huggingface-cli download Qwen/Qwen3-TTS-12Hz-0.6B-Base --local-dir models/Qwen3-TTS-12Hz-0.6B-Base
 ```
 
 #### Option B: Manual Download
 Download from these links and extract to `models/` folder:
 
-1. **Voice Design Model** (1.7B parameters)  
+1. **Speech Tokenizer** (Required)  
+   https://huggingface.co/Qwen/Qwen3-TTS-Tokenizer-12Hz/tree/main
+
+2. **Voice Design Model** (1.7B parameters)  
    https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign/tree/main
 
-2. **Custom Voice Model** (1.7B parameters)  
+3. **Custom Voice Model** (1.7B parameters)  
    https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/tree/main
 
-3. **Base Model** (1.7B parameters)  
-   https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/tree/main
+4. **Base Model for Voice Cloning** (0.6B parameters)  
+   https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/tree/main
 
 **Final structure:**
 ```
 voice-studio/
 ├── models/
+│   ├── Qwen3-TTS-Tokenizer-12Hz/
 │   ├── Qwen3-TTS-12Hz-1.7B-VoiceDesign/
 │   ├── Qwen3-TTS-12Hz-1.7B-CustomVoice/
-│   └── Qwen3-TTS-12Hz-1.7B-Base/
+│   └── Qwen3-TTS-12Hz-0.6B-Base/
 ```
 
 ---
@@ -206,7 +223,7 @@ PyTorch with MPS support is included by default.
 
 ---
 
-### 5️⃣ Setup Frontend (React)
+### 5️⃣ Setup Frontend (Next.js)
 
 ```bash
 # Return to root directory
@@ -214,16 +231,23 @@ cd ..
 
 # Install dependencies
 npm install
-
-# Build frontend
-npm run build
 ```
 
 ---
 
 ## 🚀 Running the Application
 
-### Start Backend Server
+### Quick Start (Both Servers)
+```bash
+# Start both frontend and backend with one command
+npm run dev:all
+```
+- Frontend will run on `http://localhost:3000`
+- Backend will run on `http://localhost:8000`
+
+### Or Run Separately
+
+**Terminal 1 (Backend):**
 ```bash
 cd backend
 # Activate venv first (if not already active)
@@ -232,18 +256,23 @@ cd backend
 
 python main.py
 ```
-Backend will run on `http://localhost:8000`
+Backend runs on `http://localhost:8000`
 
-### Start Frontend Dev Server (Development)
-Open a new terminal:
+**Terminal 2 (Frontend):**
 ```bash
 npm run dev
 ```
-Frontend will run on `http://localhost:5173`
+Frontend runs on `http://localhost:3000`
 
 ### Production Mode
-For production, the backend serves the built frontend automatically.  
-Just run the backend server and visit `http://localhost:8000`
+```bash
+# Build Next.js frontend
+npm run build
+
+# Start Next.js production server
+npm start
+```
+Then start the Python backend in a separate terminal.
 
 ---
 
@@ -344,17 +373,19 @@ voice-studio/
 ├── backend/              # FastAPI backend
 │   ├── main.py          # Main server file
 │   ├── requirements.txt # Python dependencies
-│   └── clone_prompts/   # Stored voice clones
-├── src/                 # React frontend
-│   ├── App.jsx         # Main component
+│   ├── outputs/         # Generated audio files
+│   └── prompts/         # Stored voice clones
+├── app/                 # Next.js frontend
+│   ├── page.jsx        # Main page component
+│   ├── layout.jsx      # Root layout
+│   ├── globals.css     # Global styles
 │   ├── components/     # UI components
-│   ├── promptLibrary.js # Voice presets
-│   └── apiClient.js    # API calls
-├── public/             # Static assets
-│   └── favicon.svg    # App icon
-├── models/            # AI models (download separately)
-├── dist/              # Built frontend
-└── package.json       # Node dependencies
+│   ├── lib/            # Utilities (API client, prompts)
+│   └── public/         # Static assets
+├── models/             # AI models (download separately)
+├── next.config.js      # Next.js configuration
+├── tailwind.config.js  # Tailwind CSS config
+└── package.json        # Node dependencies
 ```
 
 ---
@@ -387,6 +418,7 @@ Please review model licenses at Hugging Face before commercial use.
 **Powered by:**
 - [Qwen3-TTS](https://huggingface.co/Qwen) - Advanced text-to-speech models by Alibaba
 - [FastAPI](https://fastapi.tiangolo.com/) - Modern Python web framework
+- [Next.js](https://nextjs.org/) - React framework for production
 - [React](https://react.dev/) - UI framework
 - [Tailwind CSS](https://tailwindcss.com/) - Styling
 - [PyTorch](https://pytorch.org/) - Deep learning framework
